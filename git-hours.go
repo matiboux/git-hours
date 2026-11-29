@@ -18,6 +18,9 @@ type ActivePeriod struct {
 	Duration time.Duration
 }
 
+// version is set at build time with -ldflags "-X main.version=..."
+var version = "dev"
+
 func main() {
 	since, before := beforeMonth()
 	sincePtr := flag.String("since", since+" 00:00:00 "+timeZoneOffset(), "since(after) date")
@@ -27,9 +30,14 @@ func main() {
 	debugPtr := flag.Bool("debug", false, "debug mode")
 	periodsPtr := flag.Bool("periods", false, "show list of active periods")
 	helpPtr := flag.Bool("help", false, "print help")
+	versionPtr := flag.Bool("version", false, "print version")
 	allBranchesPtr := flag.Bool("all", false, "include all branches in git log")
 	reflogPtr := flag.Bool("reflog", false, "walk reflog entries in git log")
 	flag.Parse()
+	if *versionPtr {
+		fmt.Println("git-hours " + version)
+		os.Exit(0)
+	}
 	if *helpPtr {
 		flag.PrintDefaults()
 		os.Exit(0)
