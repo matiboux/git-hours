@@ -16,11 +16,18 @@ name: Push CD
 
 on:
 
-  # Run on push on production branches
+  # Run on push on primary branches & version tags
   push:
     branches:
       # Production
       - main
+      # Staging
+      - staging
+      # Development
+      - dev
+    tags:
+      # Releases (e.g. v1.2.3)
+      - 'v*'
     paths:
       # CI files
       - '.github/workflows/push.yml'
@@ -29,6 +36,8 @@ on:
       # Application files
       - 'chown-command.sh'
       - 'Dockerfile'
+      - 'go.mod'
+      - '**.go'
 
   # Run on manual triggers
   workflow_dispatch:
@@ -207,44 +216,54 @@ jobs:
 
       - name: Set Docker image tags
         env:
-          DEPLOY_ENV: ${{ env.DEPLOY_ENV }}
           DHCR_IMAGES_PREFIX: ${{ env.DHCR_IMAGES_PREFIX }}
           GHCR_IMAGES_PREFIX: ${{ env.GHCR_IMAGES_PREFIX }}
           CUSTOM_CR_IMAGES_PREFIX: ${{ env.CUSTOM_CR_IMAGES_PREFIX }}
           GITHUB_SHA: ${{ github.sha }}
+          GITHUB_REF_TYPE: ${{ github.ref_type }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
         run: |
-          # Set Docker image tags
+          # Set Docker image tags & version
 
+          # Tags shared by all registries
+          TAGS="${GITHUB_SHA}"
+
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            # Release (e.g. v1.2.3 -> 1.2.3, 1.2, 1 & latest)
+            VERSION="${GITHUB_REF_NAME#v}"
+            TAGS="${TAGS} ${VERSION}"
+
+            # Stable releases only (no pre-release suffix like -rc.1)
+            case "${VERSION}" in
+              *-*) ;;
+              *)
+                MAJOR="${VERSION%%.*}"
+                MINOR="${VERSION#*.}"
+                MINOR="${MINOR%%.*}"
+                TAGS="${TAGS} ${MAJOR}.${MINOR} ${MAJOR} latest"
+                ;;
+            esac
+          else
+            # Branch: use the sanitized branch name as version & tag
+            VERSION="$(echo "${GITHUB_REF_NAME}" | tr -c '[:alnum:]._\n-' '-')"
+            TAGS="${TAGS} ${VERSION}"
+          fi
+
+          # Build the full image tags for each enabled registry
           IMAGE_TAGS=''
-
-          # Include image tag for Docker Hub registry
-          if [ -n "${DHCR_IMAGES_PREFIX}" ]; then
-            IMAGE_TAGS="${IMAGE_TAGS},${DHCR_IMAGES_PREFIX}:${GITHUB_SHA}"
-            if [ "${DEPLOY_ENV}" = "PROD" ]; then
-              IMAGE_TAGS="${IMAGE_TAGS},${DHCR_IMAGES_PREFIX}:latest"
-            fi
-          fi
-
-          # Include image tag for GitHub registry
-          if [ -n "${GHCR_IMAGES_PREFIX}" ]; then
-            IMAGE_TAGS="${IMAGE_TAGS},${GHCR_IMAGES_PREFIX}:${GITHUB_SHA}"
-            if [ "${DEPLOY_ENV}" = "PROD" ]; then
-              IMAGE_TAGS="${IMAGE_TAGS},${GHCR_IMAGES_PREFIX}:latest"
-            fi
-          fi
-
-          # Include image tag for custom registry
-          if [ -n "${CUSTOM_CR_IMAGES_PREFIX}" ]; then
-            IMAGE_TAGS="${IMAGE_TAGS},${CUSTOM_CR_IMAGES_PREFIX}:${GITHUB_SHA}"
-            if [ "${DEPLOY_ENV}" = "PROD" ]; then
-              IMAGE_TAGS="${IMAGE_TAGS},${CUSTOM_CR_IMAGES_PREFIX}:latest"
-            fi
-          fi
+          for PREFIX in "${DHCR_IMAGES_PREFIX}" "${GHCR_IMAGES_PREFIX}" "${CUSTOM_CR_IMAGES_PREFIX}"; do
+            [ -n "${PREFIX}" ] || continue
+            for TAG in ${TAGS}; do
+              IMAGE_TAGS="${IMAGE_TAGS},${PREFIX}:${TAG}"
+            done
+          done
 
           # Remove leading comma
           IMAGE_TAGS="${IMAGE_TAGS#,}"
 
-          echo 'Set Docker image tags'
+          echo "Set VERSION to '${VERSION}'"
+          echo "Set Docker image tags to '${IMAGE_TAGS}'"
+          echo "VERSION=${VERSION}" >> $GITHUB_ENV
           echo 'IMAGE_TAGS<<GITHUB_ENV_EOF' >> $GITHUB_ENV
           echo "${IMAGE_TAGS}" >> $GITHUB_ENV
           echo 'GITHUB_ENV_EOF' >> $GITHUB_ENV
@@ -260,5 +279,7 @@ jobs:
           context: .
           file: ./Dockerfile
           target: app_prod
+          build-args: |
+            VERSION=${{ env.VERSION }}
           platforms: linux/amd64,linux/arm64
           push: true
