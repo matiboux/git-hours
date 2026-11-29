@@ -6,9 +6,14 @@ Git-hours is a command that calculates working time using the git log data.
 
 
 ## Download & Run
-Download the binary for your platform from the [releases page](https://github.com/matiboux/git-hours/releases).
+You can download Git-hours from links down below.
 
-You can also [run it with Docker](#run-with-docker), [install it using Golang](#install-using-golang), or build it from source with `./build.sh`.
+- [Windows x86-64](https://github.com/matiboux/git-hours/releases/latest/download/git-hours_windows_x86-64.tgz)
+- [macOS x86-64](https://github.com/matiboux/git-hours/releases/latest/download/git-hours_darwin_x86-64.tgz)
+- [Linux x86-64](https://github.com/matiboux/git-hours/releases/latest/download/git-hours_linux_x86-64.tgz)
+
+See all versions on the [releases page](https://github.com/matiboux/git-hours/releases).
+You can also [run it with Docker](#run-with-docker) or [install it using Golang](#install-using-golang).
 
 ## Set Environment
 Put the downloaded file into the bin folder, which is set in the $PATH environment variable.
@@ -34,7 +39,7 @@ $ docker run --rm -v "$(pwd)":/repo -w /repo matiboux/git-hours -since 2019-02-0
 
 ## Install using Golang
 ```
-$ go install github.com/lazypic/git-hours@latest
+$ go install github.com/matiboux/git-hours@latest
 ```
 
 ## How to use
