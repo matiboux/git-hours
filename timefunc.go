@@ -32,14 +32,19 @@ func ISO8601ToRFC3339(t string) (string, error) {
 }
 
 func beforeMonth() (string, string) {
-	y, m, _ := time.Now().Date()
+	return previousMonthRange(time.Now())
+}
+
+// previousMonthRange returns the first and last days of the month before the given time.
+func previousMonthRange(now time.Time) (string, string) {
+	y, m, _ := now.Date()
 	if m == 1 {
 		y--
 		m = 12
 	} else {
 		m--
 	}
-	since := time.Date(y, m, 1, 0, 0, 0, 0, time.Now().Location())
+	since := time.Date(y, m, 1, 0, 0, 0, 0, now.Location())
 	return since.Format(DTF), since.AddDate(0, 1, 0).Add(-time.Nanosecond).Format(DTF)
 }
 
