@@ -35,8 +35,8 @@ func TestAuthorFilter(t *testing.T) {
 
 func TestGitLogArgs(t *testing.T) {
 	base := Options{Since: "2025-03-01", Before: "2025-03-31"}
-	tail := []string{"--date=iso-local", logFormat, `--since="2025-03-01"`, `--before="2025-03-31"`}
-	withAuthor := []string{"--date=iso-local", logFormat, `--author=\(a\)\|\(b\)`, `--since="2025-03-01"`, `--before="2025-03-31"`}
+	tail := []string{"--date=iso-local", logFormat, "--since=2025-03-01", "--before=2025-03-31"}
+	withAuthor := []string{"--date=iso-local", logFormat, `--author=\(a\)\|\(b\)`, "--since=2025-03-01", "--before=2025-03-31"}
 	cmd := func(extra []string, rest []string) []string {
 		args := append([]string{"--no-pager", "log"}, extra...)
 		return append(args, rest...)

@@ -68,8 +68,8 @@ func gitLogArgs(o Options) [][]string {
 			args = append(args, fmt.Sprintf(`--author=%s`, authorFilter(o.Author)))
 		}
 		return append(args,
-			fmt.Sprintf(`--since="%s"`, o.Since),
-			fmt.Sprintf(`--before="%s"`, o.Before),
+			"--since="+o.Since,
+			"--before="+o.Before,
 		)
 	}
 
