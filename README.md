@@ -8,7 +8,7 @@ Git-hours is a command that calculates working time using the git log data.
 ## Download & Run
 You can download Git-hours from links down below.
 
-| Platform | x86-64 | ARM64 |
+| Platform | x64 (amd64) | ARM64 |
 | --- | --- | --- |
 | Windows | [zip](https://github.com/matiboux/git-hours/releases/latest/download/git-hours_windows_amd64.zip) | [zip](https://github.com/matiboux/git-hours/releases/latest/download/git-hours_windows_arm64.zip) |
 | macOS | [tar.gz](https://github.com/matiboux/git-hours/releases/latest/download/git-hours_darwin_amd64.tar.gz) | [tar.gz](https://github.com/matiboux/git-hours/releases/latest/download/git-hours_darwin_arm64.tar.gz) |
