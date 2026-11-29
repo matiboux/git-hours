@@ -48,7 +48,7 @@ jobs:
       # Initialization steps
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # Execution steps
 
@@ -67,3 +67,40 @@ jobs:
             -f ./docker-compose.yml \
             --env-file .env \
             build
+
+  # Test job
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+
+      # Initialization steps
+
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      # Execution steps
+
+      - name: Check formatting
+        run: |
+          # List unformatted files & diffs
+          report="$(gofmt -l -d .)"
+
+          # Log the report & fail if any file is unformatted
+          if [ -n "${report}" ]; then
+            echo "${report}"
+            exit 1
+          fi
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        run: go test -race ./...

@@ -78,14 +78,14 @@ func main() {
 				os.Exit(1)
 			}
 			if stderr.String() != "" {
-				fmt.Fprintf(os.Stderr, stderr.String())
+				fmt.Fprint(os.Stderr, stderr.String())
 			} else {
 				fmt.Fprintf(os.Stderr, "Error running git: %v\n", err)
 			}
 			os.Exit(1)
 		}
 		if stderr.String() != "" {
-			fmt.Fprintf(os.Stderr, stderr.String())
+			fmt.Fprint(os.Stderr, stderr.String())
 			os.Exit(1)
 		}
 		for _, l := range strings.Split(stdout.String(), "\n") {
@@ -123,7 +123,7 @@ func main() {
 
 	// Sort allLines by author date (oldest to newest)
 	type commitLine struct {
-		line string
+		line       string
 		authorTime time.Time
 	}
 	var commitLines []commitLine

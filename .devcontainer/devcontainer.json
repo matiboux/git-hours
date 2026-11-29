@@ -1,0 +1,29 @@
+{
+  "name": "git-hours",
+  "image": "mcr.microsoft.com/devcontainers/go:1-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {
+      "moby": false
+    }
+  },
+  "workspaceMount": "type=bind,source=${localWorkspaceFolder},target=/workdir,consistency=cached",
+  "runArgs": ["--workdir", "/workdir"],
+  "workspaceFolder": "/workdir",
+  "overrideCommand": true,
+  "postCreateCommand": "git config --global --add safe.directory /workdir && go mod download",
+  "shutdownAction": "stopContainer",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.go"
+      ],
+      "settings": {
+        "go.toolsManagement.autoUpdate": true,
+        "[go]": {
+          "editor.formatOnSave": true,
+          "editor.defaultFormatter": "golang.go"
+        }
+      }
+    }
+  }
+}
