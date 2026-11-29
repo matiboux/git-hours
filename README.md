@@ -8,11 +8,13 @@ Git-hours is a command that calculates working time using the git log data.
 ## Download & Run
 You can download Git-hours from links down below.
 
-- [Windows x86-64](https://github.com/matiboux/git-hours/releases/latest/download/git-hours_windows_x86-64.tgz)
-- [macOS x86-64](https://github.com/matiboux/git-hours/releases/latest/download/git-hours_darwin_x86-64.tgz)
-- [Linux x86-64](https://github.com/matiboux/git-hours/releases/latest/download/git-hours_linux_x86-64.tgz)
+| Platform | x86-64 | ARM64 |
+| --- | --- | --- |
+| Windows | [zip](https://github.com/matiboux/git-hours/releases/latest/download/git-hours_windows_amd64.zip) | [zip](https://github.com/matiboux/git-hours/releases/latest/download/git-hours_windows_arm64.zip) |
+| macOS | [tar.gz](https://github.com/matiboux/git-hours/releases/latest/download/git-hours_darwin_amd64.tar.gz) | [tar.gz](https://github.com/matiboux/git-hours/releases/latest/download/git-hours_darwin_arm64.tar.gz) |
+| Linux | [tar.gz](https://github.com/matiboux/git-hours/releases/latest/download/git-hours_linux_amd64.tar.gz) | [tar.gz](https://github.com/matiboux/git-hours/releases/latest/download/git-hours_linux_arm64.tar.gz) |
 
-See all versions on the [releases page](https://github.com/matiboux/git-hours/releases).
+See all versions and checksums on the [releases page](https://github.com/matiboux/git-hours/releases).
 You can also [run it with Docker](#run-with-docker) or [install it using Golang](#install-using-golang).
 
 ## Set Environment
@@ -80,6 +82,8 @@ $ git hours -help
     	walk reflog entries in git log
   -since string
     	since(after) date (default "2020-03-01 00:00:00 +0900")
+  -version
+    	print version
 ```
 
 ### Since, Before
