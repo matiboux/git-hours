@@ -123,7 +123,7 @@ func main() {
 
 	// Sort allLines by author date (oldest to newest)
 	type commitLine struct {
-		line string
+		line       string
 		authorTime time.Time
 	}
 	var commitLines []commitLine
