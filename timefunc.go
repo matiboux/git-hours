@@ -10,10 +10,8 @@ import (
 // DTF is Default Time format
 const DTF string = "2006-01-02"
 
-var timeFormat = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
 var iso8601 = regexp.MustCompile(`^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} [+-]\d{4}$`)
 var findISO8601 = regexp.MustCompile(`\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} [+-]\d{4}`)
-var rfc3339 = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$`)
 
 func timeZoneOffset() string {
 	_, offset := time.Now().Zone()
@@ -45,11 +43,5 @@ func previousMonthRange(now time.Time) (string, string) {
 		m--
 	}
 	since := time.Date(y, m, 1, 0, 0, 0, 0, now.Location())
-	return since.Format(DTF), since.AddDate(0, 1, 0).Add(-time.Nanosecond).Format(DTF)
-}
-
-func thisMonth() (string, string) {
-	y, m, _ := time.Now().Date()
-	since := time.Date(y, m, 1, 0, 0, 0, 0, time.Now().Location())
 	return since.Format(DTF), since.AddDate(0, 1, 0).Add(-time.Nanosecond).Format(DTF)
 }

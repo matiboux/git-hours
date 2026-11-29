@@ -54,7 +54,7 @@ func main() {
 	}) {
 		out, err := runGit(args)
 		if err != nil {
-			fmt.Fprint(os.Stderr, err)
+			fmt.Fprintf(os.Stderr, "Error: %v\n", err)
 			os.Exit(1)
 		}
 		lines = append(lines, uniqueLines(out, seen)...)
@@ -70,9 +70,9 @@ func main() {
 	if *debugPtr {
 		for _, s := range result.Steps {
 			if s.Elapsed == nil {
-				fmt.Fprintf(os.Stdout, "N/A (+%s) >\n", s.Delta)
+				fmt.Printf("N/A (+%s) >\n", s.Delta)
 			} else {
-				fmt.Fprintf(os.Stdout, "%s (+%s) >\n", *s.Elapsed, s.Delta)
+				fmt.Printf("%s (+%s) >\n", *s.Elapsed, s.Delta)
 			}
 			fmt.Println("\t", strings.ReplaceAll(s.Commit.Line, "|", " "))
 		}
@@ -88,8 +88,11 @@ func main() {
 	fmt.Printf("From %q to %q : %s\n", *sincePtr, *beforePtr, result.Total)
 }
 
+// errGitNotFound is returned when the git executable cannot be found.
+var errGitNotFound = errors.New("git is not installed or not found in PATH")
+
 // runGit runs git with the given arguments and returns its standard output.
-// The error text is meant to be printed as is to the standard error.
+// Any output on the standard error is considered an error.
 func runGit(args []string) (string, error) {
 	var stdout bytes.Buffer
 	var stderr bytes.Buffer
@@ -98,16 +101,16 @@ func runGit(args []string) (string, error) {
 	cmd.Stderr = &stderr
 	if err := cmd.Run(); err != nil {
 		var execErr *exec.Error
-		if errors.As(err, &execErr) && execErr.Err == exec.ErrNotFound {
-			return "", errors.New("Error: git is not installed or not found in PATH.\n")
+		if errors.As(err, &execErr) && errors.Is(execErr.Err, exec.ErrNotFound) {
+			return "", errGitNotFound
 		}
 		if stderr.Len() > 0 {
-			return "", errors.New(stderr.String())
+			return "", errors.New(strings.TrimRight(stderr.String(), "\n"))
 		}
-		return "", fmt.Errorf("Error running git: %v\n", err)
+		return "", fmt.Errorf("running git: %w", err)
 	}
 	if stderr.Len() > 0 {
-		return "", errors.New(stderr.String())
+		return "", errors.New(strings.TrimRight(stderr.String(), "\n"))
 	}
 	return stdout.String(), nil
 }
