@@ -1,6 +1,6 @@
 ![logo](figures/git-hours.svg)
 
-![travisCI](https://secure.travis-ci.org/lazypic/git-hours.svg)
+[![Check CI](https://github.com/matiboux/git-hours/actions/workflows/check.yml/badge.svg)](https://github.com/matiboux/git-hours/actions/workflows/check.yml)
 
 Git-hours is a command that calculates working time using the git log data.
 
@@ -16,6 +16,31 @@ You can download Git-hours from links down below.
 Put the downloaded file into the bin folder, which is set in the $PATH environment variable.
 Then it will be recognized as a subcommand of git.
 Because if a command starts with ‘git-‘, git automatically recognizes it as a subcommand of git.
+
+## Run with Docker
+The image is published on [GitHub Container Registry](https://github.com/matiboux/git-hours/pkgs/container/git-hours) and [Docker Hub](https://hub.docker.com/r/matiboux/git-hours).
+
+```bash
+# From GitHub Container Registry
+$ docker pull ghcr.io/matiboux/git-hours:latest
+
+# From Docker Hub
+$ docker pull matiboux/git-hours:latest
+```
+
+Mount your git repository to `/repo`, set it as the working directory, and pass the options after the image name:
+
+```bash
+$ docker run --rm -v "$(pwd)":/repo -w /repo matiboux/git-hours -since 2019-02-01 -before today
+```
+
+If git reports a "dubious ownership" error, mark the mounted repository as safe:
+
+```bash
+$ docker run --rm -v "$(pwd)":/repo -w /repo \
+    -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo \
+    matiboux/git-hours
+```
 
 ## Install using Golang
 ```
@@ -42,6 +67,8 @@ From "2019-03-01 00:00:00 +0900" to "2019-03-31 23:59:59 +0900" : 13h20m9s
 $ git hours -help
 
 
+  -all
+    	include all branches in git log
   -author string
     	author name
   -before string
@@ -52,6 +79,10 @@ $ git hours -help
     	git log duration (default "1h")
   -help
     	print help
+  -periods
+    	show list of active periods
+  -reflog
+    	walk reflog entries in git log
   -since string
     	since(after) date (default "2020-03-01 00:00:00 +0900")
 ```
