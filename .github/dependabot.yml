@@ -1,0 +1,25 @@
+version: 2
+
+updates:
+
+  # GitHub Actions used by the workflows
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+
+  # Docker base images
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+
+  # Devcontainer image & features
+  - package-ecosystem: devcontainers
+    directory: /
+    schedule:
+      interval: weekly
