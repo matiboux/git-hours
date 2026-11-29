@@ -44,7 +44,7 @@ $ docker run --rm -v "$(pwd)":/repo -w /repo \
 
 ## Install using Golang
 ```
-$ go get -u github.com/lazypic/git-hours
+$ go install github.com/lazypic/git-hours@latest
 ```
 
 ## How to use
