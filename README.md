@@ -5,8 +5,10 @@
 Git-hours is a command that calculates working time using the git log data.
 
 
-## Download & Run
-You can download Git-hours from links down below.
+## Install
+
+### Binary
+Download the archive for your platform and extract it.
 
 | Platform | x64 (amd64) | ARM64 |
 | --- | --- | --- |
@@ -15,14 +17,19 @@ You can download Git-hours from links down below.
 | Linux | [tar.gz](https://github.com/matiboux/git-hours/releases/latest/download/git-hours_linux_amd64.tar.gz) | [tar.gz](https://github.com/matiboux/git-hours/releases/latest/download/git-hours_linux_arm64.tar.gz) |
 
 See all versions and checksums on the [releases page](https://github.com/matiboux/git-hours/releases).
-You can also [run it with Docker](#run-with-docker) or [install it using Golang](#install-using-golang).
 
-## Set Environment
-Put the downloaded file into the bin folder, which is set in the $PATH environment variable.
-Then it will be recognized as a subcommand of git.
-Because if a command starts with ‘git-‘, git automatically recognizes it as a subcommand of git.
+Put the extracted file into a folder that is set in the `$PATH` environment variable.
+Then it will be recognized as a subcommand of git:
+if a command starts with `git-`, git automatically recognizes it as a subcommand (`git hours`).
 
-## Run with Docker
+### Go
+```bash
+$ go install github.com/matiboux/git-hours@latest
+```
+
+Make sure your Go bin folder (`$(go env GOPATH)/bin`) is in your `$PATH`.
+
+### Docker
 The image is published on [GitHub Container Registry](https://github.com/matiboux/git-hours/pkgs/container/git-hours) and [Docker Hub](https://hub.docker.com/r/matiboux/git-hours).
 
 ```bash
@@ -33,18 +40,9 @@ $ docker pull ghcr.io/matiboux/git-hours:latest
 $ docker pull matiboux/git-hours:latest
 ```
 
-Mount your git repository to `/repo`, set it as the working directory, and pass the options after the image name:
+## Usage
 
-```bash
-$ docker run --rm -v "$(pwd)":/repo -w /repo matiboux/git-hours -since 2019-02-01 -before today
-```
-
-## Install using Golang
-```
-$ go install github.com/matiboux/git-hours@latest
-```
-
-## How to use
+### With the binary
 
 1. Open the terminal
 1. Move to your git repository
@@ -57,7 +55,21 @@ From "2019-03-01 00:00:00 +0900" to "2019-03-31 23:59:59 +0900" : 13h20m9s
 - The value of timezone offset is automatically set depending on your region.
 - By default, the start date is set as the first day of last month and the end date is set as the last day of last month. 
 
+### With Docker
+
+Mount your git repository to `/repo`, set it as the working directory, and pass the options after the image name:
+
+```bash
+$ docker run --rm -v "$(pwd)":/repo -w /repo matiboux/git-hours -since 2019-02-01 -before today
+```
+
+- On Windows PowerShell, use `${PWD}` instead of `$(pwd)`.
+- The container runs in UTC, so the default date range follows UTC. Pass `-since` and `-before` with an offset to use your own time zone.
+- See [DOCKER.md](DOCKER.md) for the image tags, a shell alias and a Docker Compose example.
+
 ## Detail Options
+
+The examples below use the `git hours` command. With Docker, replace it with `docker run --rm -v "$(pwd)":/repo -w /repo matiboux/git-hours`.
 
 ### Help
 ```
