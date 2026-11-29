@@ -6,11 +6,9 @@ Git-hours is a command that calculates working time using the git log data.
 
 
 ## Download & Run
-You can download Git-hours from links down below.
+Download the binary for your platform from the [releases page](https://github.com/matiboux/git-hours/releases).
 
-- [Windows x86-64](https://github.com/lazypic/git-hours/releases/download/v0.0.6/git-hours_windows_x86-64.tgz)
-- [macOS x86-64](https://github.com/lazypic/git-hours/releases/download/v0.0.6/git-hours_darwin_x86-64.tgz)
-- [Linux x86-64](https://github.com/lazypic/git-hours/releases/download/v0.0.6/git-hours_linux_x86-64.tgz)
+You can also [run it with Docker](#run-with-docker), [install it using Golang](#install-using-golang), or build it from source with `./build.sh`.
 
 ## Set Environment
 Put the downloaded file into the bin folder, which is set in the $PATH environment variable.
@@ -32,14 +30,6 @@ Mount your git repository to `/repo`, set it as the working directory, and pass 
 
 ```bash
 $ docker run --rm -v "$(pwd)":/repo -w /repo matiboux/git-hours -since 2019-02-01 -before today
-```
-
-If git reports a "dubious ownership" error, mark the mounted repository as safe:
-
-```bash
-$ docker run --rm -v "$(pwd)":/repo -w /repo \
-    -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo \
-    matiboux/git-hours
 ```
 
 ## Install using Golang
