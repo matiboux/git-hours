@@ -36,6 +36,12 @@ func main() {
 		os.Exit(0)
 	}
 
+	duration, err := time.ParseDuration(*durationPtr)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Invalid -duration: %v\n", err)
+		os.Exit(1)
+	}
+
 	// Run the git log commands, deduplicating commits by hash
 	seen := make(map[string]struct{})
 	var lines []string
@@ -57,11 +63,6 @@ func main() {
 	if len(lines) == 0 {
 		fmt.Printf("From %q to %q : %s\n", *sincePtr, *beforePtr, time.Duration(0))
 		os.Exit(0)
-	}
-
-	duration, err := time.ParseDuration(*durationPtr)
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "%v\n", err)
 	}
 
 	result := calculate(parseCommits(lines), duration, *periodsPtr)
