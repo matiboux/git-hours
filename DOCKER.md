@@ -39,6 +39,8 @@ On Windows PowerShell, use `${PWD}` instead of `$(pwd)`.
 | `-version` | Print the version |
 | `-help` | Print all options |
 
+See the [README](https://github.com/matiboux/git-hours#detail-options) for examples of each option.
+
 ## Tags
 
 | Tag | Description |
