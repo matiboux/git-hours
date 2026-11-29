@@ -1,3 +1,3 @@
-module github.com/lazypic/git-hours
+module github.com/matiboux/git-hours
 
 go 1.25
