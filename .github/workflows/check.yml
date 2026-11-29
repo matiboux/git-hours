@@ -88,6 +88,17 @@ jobs:
 
       # Execution steps
 
+      - name: Check formatting
+        run: |
+          # List unformatted files & diffs
+          report="$(gofmt -l -d .)"
+
+          # Log the report & fail if any file is unformatted
+          if [ -n "${report}" ]; then
+            echo "${report}"
+            exit 1
+          fi
+
       - name: Vet
         run: go vet ./...
 
