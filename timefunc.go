@@ -40,11 +40,11 @@ func beforeMonth() (string, string) {
 		m--
 	}
 	since := time.Date(y, m, 1, 0, 0, 0, 0, time.Now().Location())
-	return fmt.Sprintf(since.Format(DTF)), fmt.Sprintf(since.AddDate(0, 1, 0).Add(-time.Nanosecond).Format(DTF))
+	return since.Format(DTF), since.AddDate(0, 1, 0).Add(-time.Nanosecond).Format(DTF)
 }
 
 func thisMonth() (string, string) {
 	y, m, _ := time.Now().Date()
 	since := time.Date(y, m, 1, 0, 0, 0, 0, time.Now().Location())
-	return fmt.Sprintf(since.Format(DTF)), fmt.Sprintf(since.AddDate(0, 1, 0).Add(-time.Nanosecond).Format(DTF))
+	return since.Format(DTF), since.AddDate(0, 1, 0).Add(-time.Nanosecond).Format(DTF)
 }
